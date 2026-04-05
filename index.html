@@ -9,9 +9,27 @@
 </head>
 
 <body>
-  <div class="books">
-  </div>
+  <div class="books"></div>
+  <button command="show-modal" commandfor="add-book-form">New Book</button>
+  <dialog id="add-book-form">
+    <form action="/submit" method="POST">
+      <label for="title">Title</label>
+      <input type="text" name="title" id="title">
 
+      <label for="author">Author</label>
+      <input type="text" name="author" id="author">
+
+      <label for="pages">Pages</label>
+      <input type="number" name="pages" id="pages">
+
+      <label for="isRead">Readed</label>
+      <input type="checkbox" name="isRead" id="isRead">
+
+      <!-- <input type="submit" t> -->
+      <button type="submit">Add</button>
+      <!-- <button type="button" commandfor="add-book-form" command="close">Add</button> -->
+    </form>
+  </dialog>
 
   <script src="script.js"></script>
 </body>
