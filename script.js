@@ -18,6 +18,7 @@ Book.prototype.toggleRead = function () {
 const booksContainer = document.querySelector(".books");
 const dialog = document.querySelector("dialog");
 const form = document.querySelector("form");
+const requiredFields = form.querySelectorAll("input[required]");
 
 // ===== RENDER =====
 function renderBooks() {
@@ -54,7 +55,7 @@ function createBookFromForm(formData) {
     formData.get("title"),
     formData.get("author"),
     formData.get("pages"),
-    formData.get("isRead") ? "Yes" : "No"
+    formData.get("isRead") ? "Yes" : "No",
   );
 }
 
@@ -64,10 +65,22 @@ function findBookIndexById(id) {
 
 // ===== EVENTS =====
 
+requiredFields.forEach((f) => {
+  f.addEventListener("input", (e) => {
+    f.setCustomValidity("");
+  });
+  f.addEventListener("invalid", (e) => {
+    if (f.validity.valueMissing) {
+      f.setCustomValidity(`The ${f.name} field must be filled!`);
+    } else {
+      f.setCustomValidity("");
+    }
+  });
+});
+
 // Submit form (add book)
 form.addEventListener("submit", (e) => {
   e.preventDefault();
-
   const formData = new FormData(form);
   const newBook = createBookFromForm(formData);
 
